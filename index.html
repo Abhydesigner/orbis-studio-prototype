@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbis Studio home: every AI creative tool in one place</title>
+  <meta name="description" content="Orbis Studio brings AI image generation, video creation, Clonejutsu motion transfer, angle editing, templates, storyboarding, film making, audio, avatars, and node canvas workflows into one studio.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090a'/%3E%3Cg transform='rotate(-18 16 16)'%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%2339ff6a'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.2' fill='none' stroke='%2339ff6a' stroke-width='2.1'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/mclaren.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/serum.jpg">
+  <link rel="preload" as="image" href="./assets/presenter.jpg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#app" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <!-- Left brand pill -->
+      <div class="header-left">
+        <a href="#/home" class="glass-pill brand-pill" aria-label="Orbis home">
+          <svg class="brand-logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <g transform="rotate(-18 16 16)">
+              <circle cx="16" cy="16" r="6.5" fill="currentColor" opacity="0.95"></circle>
+              <ellipse cx="16" cy="16" rx="13.5" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.1"></ellipse>
+            </g>
+          </svg>
+          <span class="brand-name">Orbis</span>
+        </a>
+      </div>
+
+      <!-- Center nav pill -->
+      <nav class="glass-pill nav-pill" aria-label="Primary navigation">
+        <a href="#/home" class="nav-link nav-home" data-route="home">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          <span class="sr-only">Home</span>
+        </a>
+        <a href="#/studio" class="nav-link" data-route="studio">Studio</a>
+        <a href="#/brainstorming" class="nav-link" data-route="brainstorming">Marketing</a>
+        <a href="#/video" class="nav-link" data-route="video">Video</a>
+        <a href="#/templates" class="nav-link" data-route="templates">Templates</a>
+        <a href="#/filmmaking" class="nav-link nav-beta" data-route="filmmaking">
+          <span>Film</span>
+          <span class="beta-tag">Beta</span>
+        </a>
+        <a href="#/storyboarding" class="nav-link" data-route="storyboarding">Storyboard</a>
+        <a href="#/timeline" class="nav-link" data-route="timeline">Timeline</a>
+        <a href="#/audio" class="nav-link" data-route="audio">Audio</a>
+        <a href="#/assets" class="nav-link" data-route="assets">Assets</a>
+        <a href="#/canvas" class="nav-link" data-route="canvas">Canvas</a>
+      </nav>
+
+      <!-- Right auth pill -->
+      <div class="header-right">
+        <div class="glass-pill auth-pill">
+          <button type="button" class="auth-login-btn" data-open-auth="login">Log in</button>
+          <button type="button" class="auth-signup-btn" data-open-auth="signup">Sign up</button>
+        </div>
+        <button type="button" class="glass-pill mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" class="drawer-dialog" closedby="any" aria-label="Navigation menu">
+    <div class="drawer-content">
+      <div class="drawer-head">
+        <span class="brand-inline">
+          <svg class="brand-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <g transform="rotate(-18 16 16)">
+              <circle cx="16" cy="16" r="6.5" fill="currentColor"></circle>
+              <ellipse cx="16" cy="16" rx="13.5" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.1"></ellipse>
+            </g>
+          </svg>
+          <span>Orbis Studio</span>
+        </span>
+        <button type="button" class="icon-close-btn" data-close-dialog="mobile-drawer" aria-label="Close navigation menu">&times;</button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile navigation">
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/studio" data-route="studio">Studio</a>
+        <a href="#/brainstorming" data-route="brainstorming">Marketing</a>
+        <a href="#/video" data-route="video">Video</a>
+        <a href="#/video/angle-edit" data-route="angle-edit">Angle edit</a>
+        <a href="#/templates" data-route="templates">Templates</a>
+        <a href="#/filmmaking" data-route="filmmaking">Film <span class="beta-tag">Beta</span></a>
+        <a href="#/storyboarding" data-route="storyboarding">Storyboard</a>
+        <a href="#/timeline" data-route="timeline">Timeline</a>
+        <a href="#/audio" data-route="audio">Audio</a>
+        <a href="#/assets" data-route="assets">Assets</a>
+        <a href="#/canvas" data-route="canvas">Canvas</a>
+      </nav>
+      <div class="drawer-actions">
+        <button type="button" class="btn-ghost-full" data-open-auth="login">Log in</button>
+        <button type="button" class="btn-accent-full" data-open-auth="signup">Sign up</button>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <!-- Welcome Promo Modal -->
+  <dialog id="welcome-modal" class="orbis-dialog welcome-dialog" closedby="any" aria-labelledby="welcome-title">
+    <button type="button" class="dialog-close-floating" data-close-dialog="welcome-modal" aria-label="Close welcome dialog">&times;</button>
+    <div class="welcome-visual" aria-hidden="true">
+      <img src="./assets/presenter.jpg" alt="" width="640" height="360">
+      <div class="welcome-slats"></div>
+    </div>
+    <div class="welcome-body">
+      <p class="eyebrow">WELCOME TO ORBIS</p>
+      <h2 id="welcome-title" class="welcome-headline">FIRST GENERATION FREE</h2>
+      <p class="welcome-copy">On Krea 3. Type an idea. Hit Generate.</p>
+      <div class="welcome-cta-row">
+        <button type="button" class="btn-accent-pill btn-lg" id="welcome-claim-btn">Claim it</button>
+        <button type="button" class="btn-subtle-pill" data-close-dialog="welcome-modal">Explore first</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Auth Modal (Log in / Sign up / Forgot password) -->
+  <dialog id="auth-modal" class="orbis-dialog auth-dialog" closedby="any" aria-labelledby="auth-title">
+    <button type="button" class="dialog-close-floating" data-close-dialog="auth-modal" aria-label="Close authentication dialog">&times;</button>
+    <div class="auth-split">
+      <div class="auth-art" aria-hidden="true">
+        <img src="./assets/mclaren.jpg" alt="" width="600" height="720">
+        <div class="auth-art-overlay">
+          <p class="eyebrow">ORBIS STUDIO</p>
+          <p class="auth-art-caption">Every AI creative tool in one place. Pay only for what you run.</p>
+        </div>
+      </div>
+      <div class="auth-form-panel">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" role="tab" id="tab-login" aria-selected="false" data-auth-tab="login">Log in</button>
+          <button type="button" role="tab" id="tab-signup" aria-selected="true" data-auth-tab="signup">Sign up</button>
+        </div>
+        <h2 id="auth-title" class="auth-heading">Create your account</h2>
+        <p class="auth-sub" id="auth-sub">Start with your first Krea 3 generation free.</p>
+
+        <button type="button" class="btn-oauth" id="oauth-google-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.4 3.5-5.5 3.5-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 2.7 14.7 1.8 12 1.8 6.4 1.8 1.8 6.4 1.8 12S6.4 22.2 12 22.2c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-divider"><span>or with email</span></div>
+
+        <form id="auth-form" class="auth-form">
+          <div class="field-group">
+            <label for="auth-email">Email</label>
+            <input type="email" id="auth-email" name="email" inputmode="email" autocomplete="email" placeholder="you@studio.com" required>
+          </div>
+          <div class="field-group" id="auth-password-wrap">
+            <div class="field-label-row">
+              <label for="auth-password">Password</label>
+              <button type="button" class="link-inline" id="forgot-pw-btn">Forgot password?</button>
+            </div>
+            <input type="password" id="auth-password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="6">
+          </div>
+          <button type="submit" class="btn-accent-full" id="auth-submit-btn">Create free account</button>
+          <p class="auth-note" id="auth-note">Demo UI mode: sign-in simulates a local studio session with $5.00 demo credits.</p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Submit Work Modal -->
+  <dialog id="submit-modal" class="orbis-dialog compact-dialog" closedby="any" aria-labelledby="submit-title">
+    <button type="button" class="dialog-close-floating" data-close-dialog="submit-modal" aria-label="Close submission dialog">&times;</button>
+    <div class="compact-dialog-body">
+      <p class="eyebrow">COMMUNITY SHOWCASE</p>
+      <h2 id="submit-title" class="modal-title">Submit your work</h2>
+      <p class="modal-copy">Share something you created with Orbis Studio to get featured on the home page.</p>
+      <form id="submit-work-form" class="auth-form">
+        <div class="field-group">
+          <label for="work-title">Title</label>
+          <input type="text" id="work-title" placeholder="e.g. Midnight drift in Tokyo" required>
+        </div>
+        <div class="field-group">
+          <label for="work-tool">Tool / Model used</label>
+          <select id="work-tool">
+            <option>Muse Video 2</option>
+            <option>Clonejutsu</option>
+            <option>Seedance 2.6</option>
+            <option>Kling 4.5</option>
+            <option>Nano Banana 3</option>
+            <option>Muse Image 2</option>
+            <option>Angle Edit</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="work-url">Media or share link</label>
+          <input type="url" id="work-url" placeholder="https://..." required>
+        </div>
+        <button type="submit" class="btn-accent-full">Submit for review</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Detail / Recreate Modal -->
+  <dialog id="detail-modal" class="orbis-dialog detail-dialog" closedby="any" aria-labelledby="detail-title">
+    <button type="button" class="dialog-close-floating" data-close-dialog="detail-modal" aria-label="Close preview dialog">&times;</button>
+    <div id="detail-modal-body" class="detail-body"></div>
+  </dialog>
+
+  <!-- Cookie Consent Banner -->
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie preferences" hidden>
+    <p class="cookie-text">We use cookies to improve your experience.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-link" id="cookie-privacy-btn">Privacy</button>
+      <button type="button" class="cookie-btn cookie-decline" id="cookie-decline-btn">Decline</button>
+      <button type="button" class="cookie-btn cookie-accept" id="cookie-accept-btn">Accept</button>
+    </div>
+  </aside>
+
+  <!-- Global Live Toast Notification -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
